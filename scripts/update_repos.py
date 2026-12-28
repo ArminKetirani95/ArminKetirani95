@@ -44,17 +44,17 @@ def render(name: str, description: str, stars: int, languages: dict, credit: str
         x += width
         lx = 20 + i * (310 / len(ranked))
         label = f"{lang} {amount / total:.1%}"
-        legend.append(f'<circle cx="{lx + 4:.2f}" cy="110" r="4" fill="{color}"/><text x="{lx + 14:.2f}" y="114" font-size="10.5" fill="#b9c3cf">{escape(label)}</text>')
+        legend.append(f'<circle cx="{lx + 4:.2f}" cy="110" r="4" fill="{color}"/><text x="{lx + 14:.2f}" y="114" font-size="10.5" fill="#57606a">{escape(label)}</text>')
     aria = f"{name}: {description}. {stars} stars. " + ", ".join(f"{l} {v / total:.1%}" for l, v in ranked)
-    credit_text = f'<text x="20" y="74" font-size="10.5" fill="#b9c3cf">{escape(credit)}</text>' if credit else ""
+    credit_text = f'<text x="20" y="74" font-size="10.5" fill="#57606a">{escape(credit)}</text>' if credit else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="350" height="130" viewBox="0 0 350 130" role="img" aria-label="{escape(aria, quote=True)}">
 <title>{escape(aria)}</title>
-<rect x=".5" y=".5" width="349" height="129" rx="12" fill="#171e26" stroke="#313941"/>
+<rect x=".5" y=".5" width="349" height="129" rx="12" fill="#ffffff" stroke="#d0d7de"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<g transform="translate(20 21)" fill="none" stroke="#e5b85e" stroke-width="1.7" stroke-linejoin="round"><path d="M2 1h13v17H2Q0 18 0 15V4Q0 1 2 1Z M3 14h12 M6 1v6l2-1 2 1V1"/></g>
-<text x="47" y="34" fill="#e5b85e" font-size="14.5" font-weight="700">{escape(name)}</text>
-<text x="330" y="34" fill="#e5b85e" text-anchor="end" font-size="14" font-weight="700">★ {stars}</text>
-<text x="20" y="62" fill="#f1f5f9" font-size="13">{escape(description)}</text>
+<g transform="translate(20 21)" fill="none" stroke="#57606a" stroke-width="1.7" stroke-linejoin="round"><path d="M2 1h13v17H2Q0 18 0 15V4Q0 1 2 1Z M3 14h12 M6 1v6l2-1 2 1V1"/></g>
+<text x="47" y="34" fill="#0969da" font-size="14.5" font-weight="700">{escape(name)}</text>
+<text x="330" y="34" fill="#9a6700" text-anchor="end" font-size="14" font-weight="700">★ {stars}</text>
+<text x="20" y="62" fill="#24292f" font-size="13">{escape(description)}</text>
 {credit_text}
 {''.join(rects)}
 {''.join(legend)}
@@ -70,7 +70,7 @@ def main():
             raise ValueError(f"{repo} is not publicly visible")
         name = metadata["name"]
         svg = render(name, desc, metadata["stargazers_count"], fetch(repo + "/languages"), credit)
-        cards.append((ROOT / "images" / "repos" / (name + ".svg"), svg))
+        cards.append((ROOT / "images" / "repos" / (name + "-light.svg"), svg))
     for path, svg in cards:
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".tmp")
