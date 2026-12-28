@@ -22,14 +22,17 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Refresh public contribution calendar
         run: python3 scripts/update_stats.py
-      - name: Commit only if the chart changed
+      - name: Refresh public repository cards
+        continue-on-error: true
+        run: python3 scripts/update_repos.py
+      - name: Commit only if the visuals changed
         run: |
-          git add images/github_stats.svg
+          git add images/github_stats.svg images/repos
           if git diff --cached --quiet; then
-            echo "Contribution chart is unchanged."
+            echo "Profile visuals are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update GitHub contribution stats"
+          git commit -m "Update GitHub contribution stats and repository cards"
           git push
