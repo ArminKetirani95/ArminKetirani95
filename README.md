@@ -45,6 +45,7 @@
 
 <div align="center">
   <a href="https://github.com/ArminKetirani95/playwright"><img width="350" src="images/repos/playwright.svg" alt="playwright: End-to-end test automation" /></a>
+  <a href="https://github.com/Aketirani/active-noise-cancellation"><img width="350" src="images/repos/active-noise-cancellation.svg" alt="Active Noise Cancellation: shared project with Aria" /></a>
 </div>
 
 <h2 align="center">📊 GitHub Stats</h2>
